@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Lokale Daten
+database/
+chat_history/
+logs/
+backups/
+updates/*.zip
+*.pdf
+vendor/
+
+# Lokale Modelle
+models/*.gguf
+models/*.bin
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+
+# Nicht im Repository
+*.exe
+agent_settings.json
+input/
+models/
+runtime/

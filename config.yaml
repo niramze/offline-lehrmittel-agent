@@ -1,0 +1,67 @@
+source:
+  pdf_path: lehrmittel.pdf
+
+paths:
+  models_dir: models
+  runtime_dir: runtime/llama-cpp
+  input_dir: input
+  database_dir: database
+  chat_history_dir: chat_history
+  logs_dir: logs
+
+storage:
+  database_path: database
+  collection_name: lehrmittel_rag
+
+chunking:
+  min_chunk_size: 300
+  chunk_size: 500
+  max_chunk_size: 700
+  chunk_overlap: 80
+
+retrieval:
+  top_k: 5
+  similarity_threshold: 0.45
+  min_score: 0.8
+
+runtime:
+  host: 127.0.0.1
+  port: 8080
+  context_size: 4096
+  request_timeout_seconds: 180
+  scan_interval_seconds: 30
+  max_answer_tokens: 700
+
+hardware_acceleration:
+  mode: auto
+  gpu_layers: -1
+  main_gpu: 0
+  split_mode: layer
+  prefer:
+    - nvidia_cuda
+    - amd_hip
+    - intel_sycl
+    - vulkan
+    - cpu
+  detect_npu: true
+
+embedding:
+  provider: ollama
+  batch_size: 8
+  ollama:
+    base_url: http://localhost:11434
+    model: nomic-embed-text
+  lmstudio:
+    base_url: http://localhost:1234/v1
+    model: text-embedding-nomic-embed-text-v1.5
+
+llm:
+  provider: ollama
+  temperature: 0.0
+  max_tokens: 700
+  ollama:
+    base_url: http://localhost:11434
+    model: llama3.1:8b
+  lmstudio:
+    base_url: http://localhost:1234/v1
+    model: llama-3.1-8b-instruct

@@ -1,0 +1,5 @@
+chromadb>=0.5.5,<1.0.0
+langchain-text-splitters>=0.3.2,<1.0.0
+pypdf>=5.1.0,<6.0.0
+PyYAML>=6.0.2,<7.0.0
+requests>=2.32.3,<3.0.0
